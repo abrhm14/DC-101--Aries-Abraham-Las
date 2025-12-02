@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classroom Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Classroom Buddy — Attendance & Grade Tracker</h1>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button data-tab="students" class="active">Students</button>
+      <button data-tab="attendance">Attendance</button>
+      <button data-tab="assignments">Assignments & Grades</button>
+      <button data-tab="reports">Reports</button>
+    </nav>
+
+    <section id="students" class="tab-content">
+      <h2>Manage Students</h2>
+      <form id="student-form">
+        <input type="hidden" id="student-id" />
+        <label>Student Number: <input id="student-number" required></label>
+        <label>First Name: <input id="first-name" required></label>
+        <label>Last Name: <input id="last-name" required></label>
+        <label>Email: <input id="email" type="email"></label>
+        <button type="submit">Save Student</button>
+        <button type="button" id="student-reset">Reset</button>
+      </form>
+
+      <input id="student-search" placeholder="Search students...">
+      <table id="students-table">
+        <thead><tr><th>#</th><th>Student No.</th><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="attendance" class="tab-content" style="display:none">
+      <h2>Take Attendance</h2>
+      <label>Class:
+        <select id="attendance-class"></select>
+      </label>
+      <label>Date: <input type="date" id="attendance-date"></label>
+      <button id="load-attendance">Load</button>
+      <div id="attendance-counter">Present: 0 | Absent: 0 | Late: 0</div>
+      <form id="attendance-form">
+        <table id="attendance-table">
+          <thead><tr><th>Student</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="submit">Save Attendance</button>
+      </form>
+    </section>
+
+    <section id="assignments" class="tab-content" style="display:none">
+      <h2>Assignments & Grades</h2>
+      <label>Class:
+        <select id="assign-class"></select>
+      </label>
+      <form id="assignment-form">
+        <input type="hidden" id="assignment-id" />
+        <label>Title: <input id="assignment-title" required></label>
+        <label>Max Score: <input id="assignment-max" type="number" value="100" required></label>
+        <label>Due Date: <input type="date" id="assignment-due"></label>
+        <button type="submit">Create Assignment</button>
+      </form>
+
+      <h3>Grade Students</h3>
+      <div id="grades-area"></div>
+    </section>
+
+    <section id="reports" class="tab-content" style="display:none">
+      <h2>Reports</h2>
+      <label>Class:
+        <select id="report-class"></select>
+      </label>
+      <button id="generate-report">Generate</button>
+      <div id="report-output"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Created for final project — Classroom Buddy</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
